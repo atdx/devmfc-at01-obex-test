@@ -1,0 +1,17 @@
+[Unit]
+Description=OBEX Push receiver (obexpushd) for Bluetooth file transfer test
+Documentation=man:obexpushd(1)
+After=btattach-at01.service bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=simple
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 60); do if /usr/bin/hciconfig hci0 2>/dev/null | grep -q "UP RUNNING" && [ -S /run/sdp ]; then exit 0; fi; sleep 1; done; echo "hci0 or SDP not ready" >&2; exit 1'
+ExecStart=/usr/bin/obexpushd -n -d -Bhci0 -o /srv/bluetooth-inbox
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

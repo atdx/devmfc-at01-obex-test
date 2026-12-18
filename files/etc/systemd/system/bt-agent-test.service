@@ -1,0 +1,16 @@
+[Unit]
+Description=Bluetooth test pairing agent (auto-accept via PTY, test only)
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/sbin/bt-agent-pty.py
+Restart=on-failure
+RestartSec=2
+StandardInput=null
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
