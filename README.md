@@ -72,14 +72,14 @@ Skrip memakai backup di `/root/obex-backup/` (dibuat saat pemasangan awal):
 
 ## Bukti uji (18 Des 2026)
 
-File yang diterima di `/srv/bluetooth-inbox`:
+Contoh file yang diterima di `/srv/bluetooth-inbox`:
 
 | File | Ukuran | SHA256 |
 |---|---:|---|
 | `EBook Dzikir Pagi Petang.pdf` | 1.747.694 | `b90e818a7700b8c6568c480f9d8b175adea99bb44915889c845f424670d709dd` |
 | `Picture1.png` | 7.255 | `edcc06b944f028ff491ee7144ba6d0925113d742060c0a760fec3e9d86c94d79` |
 
-- PDF valid (`%PDF-1.4`, ada `%%EOF`).
+- File PDF valid (`%PDF-1.4`, ada `%%EOF`).
 - Log `obexpushd`: `Creating file ...` -> `OBEX_CMD_PUT` response code 0 ->
   `OBEX_CMD_DISCONNECT` response code 0.
 - Setelah reboot box, transfer langsung memakai bond tersimpan: capture `btmon`
